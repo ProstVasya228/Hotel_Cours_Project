@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking - Бронирование отелей</title>
+    <link rel="stylesheet" href="/static/styles.css?v={{ version }}">
+    <script src="/static/main.js?v={{ version }}"></script>
+</head>
+<body>
+    <header class="main-header">
+    <div class="header-content">
+        <h1>🏨 Hotel Deluxe</h1>
+        <div class="time">Текущее время: {{ current_time }}</div>
+    </div>
+    <nav class="main-nav">
+        <a href="/" class="nav-link active"><i class="fas fa-home"></i> Главная</a>
+        <div id="authSection" class="auth-links">
+            <a href="/login" class="nav-link"><i class="fas fa-sign-in-alt"></i> Вход</a>
+            <a href="/register" class="nav-link"><i class="fas fa-user-plus"></i> Регистрация</a>
+        </div>
+        <div id="userSection" class="user-links" style="display: none;">
+            <a href="/profile" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span class="user-name">Профиль</span>
+            </a>
+            <a href="/bookings" class="nav-link">
+                <i class="fas fa-calendar"></i>
+                Мои бронирования
+            </a>
+            <button onclick="logout()" class="nav-link logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </button>
+        </div>
+    </nav>
+</header>
+
+    <main class="main-content">
+        <!-- Герой секция с поиском -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Найдите идеальный отель для отдыха</h2>
+                <p>Бронируйте лучшие отели по выгодным ценам</p>
+
+                <div class="search-container">
+                    <form id="searchForm" class="search-form">
+                        <div class="search-grid">
+                            <div class="search-group">
+                                <label for="city"><i class="fas fa-city"></i> Город</label>
+                                <input type="text" id="city" name="city" placeholder="Куда вы хотите поехать?" required>
+                            </div>
+                            <div class="search-group">
+                                <label for="date_from"><i class="fas fa-calendar-alt"></i> Заезд</label>
+                                <input type="date" id="date_from" name="date_from" required>
+                            </div>
+                            <div class="search-group">
+                                <label for="date_to"><i class="fas fa-calendar-alt"></i> Выезд</label>
+                                <input type="date" id="date_to" name="date_to" required>
+                            </div>
+                            <div class="search-group">
+                                <label>&nbsp;</label>
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search"></i> Найти отели
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Результаты поиска -->
+        <section id="searchResults" class="results-section" style="display: none;">
+            <div class="section-header">
+                <h3>Найденные отели</h3>
+                <div class="results-count" id="resultsCount"></div>
+            </div>
+            <div id="hotelsList" class="hotels-grid"></div>
+            <div id="noResults" class="empty-state" style="display: none;">
+                <i class="fas fa-hotel fa-3x"></i>
+                <h4>Отели не найдены</h4>
+                <p>Попробуйте изменить параметры поиска</p>
+            </div>
+        </section>
+
+        <!-- Популярные направления -->
+        <section class="popular-section">
+            <h3>Популярные направления</h3>
+            <div class="cities-grid">
+                <div class="city-card" onclick="searchCity('Москва')">
+                    <i class="fas fa-building"></i>
+                    <span>Москва</span>
+                </div>
+                <div class="city-card" onclick="searchCity('Санкт-Петербург')">
+                    <i class="fas fa-landmark"></i>
+                    <span>Санкт-Петербург</span>
+                </div>
+                <div class="city-card" onclick="searchCity('Сочи')">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Сочи</span>
+                </div>
+                <div class="city-card" onclick="searchCity('Казань')">
+                    <i class="fas fa-mosque"></i>
+                    <span>Казань</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно для уведомлений -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои бронирования - Hotel Deluxe</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>🏨 Hotel Deluxe</h1>
+            <div class="time">Текущее время: {{ current_time }}</div>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <div class="user-links">
+                <a href="/profile" class="nav-link"><i class="fas fa-user"></i> Профиль</a>
+                <a href="/bookings" class="nav-link active"><i class="fas fa-calendar"></i> Мои бронирования</a>
+                <button onclick="logout()" class="nav-link logout-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="bookings-page">
+            <div class="page-header">
+                <h2>📅 Мои бронирования</h2>
+                <p>Управление вашими бронированиями отелей</p>
+            </div>
+
+            <div class="bookings-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalBookings">0</div>
+                        <div class="stat-label">Всего бронирований</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon active">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="activeBookings">0</div>
+                        <div class="stat-label">Активные</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="completedBookings">0</div>
+                        <div class="stat-label">Завершенные</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bookings-content">
+                <div id="loadingBookings" class="loading">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p>Загрузка бронирований...</p>
+                </div>
+
+                <div id="bookingsList" class="bookings-list" style="display: none;"></div>
+
+                <div id="noBookings" class="empty-state" style="display: none;">
+                    <i class="fas fa-calendar-times fa-3x"></i>
+                    <h3>У вас пока нет бронирований</h3>
+                    <p>Найдите и забронируйте отель на главной странице</p>
+                    <a href="/" class="btn">Найти отель</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="/static/bookings.js"></script>
+</body>
+</html>

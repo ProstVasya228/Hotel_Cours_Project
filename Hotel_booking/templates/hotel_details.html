@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="/static/styles.css?v={{ version }}">
+    <script src="/static/main.js?v={{ version }}"></script>
+</head>
+<body>
+    <header>
+        <h1>Информация об отеле</h1>
+        <div class="time">Текущее время: {{ current_time }}</div>
+    </header>
+    <main>
+        <div class="hotel-details">
+            <div class="hotel-header">
+                <h1 id="hotelName">Загрузка...</h1>
+                <div class="hotel-meta">
+                    <span class="stars" id="hotelStars"></span>
+                    <span class="location" id="hotelLocation"></span>
+                </div>
+                <p id="hotelDescription" class="hotel-description"></p>
+            </div>
+
+            <div class="booking-widget form-card">
+                <h3>📅 Забронировать номер</h3>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn">Дата заезда</label>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Дата выезда</label>
+                            <input type="date" id="checkOut" required>
+                        </div>
+                    </div>
+                    <button type="button" onclick="checkAvailability()" class="btn">Проверить доступность</button>
+                </form>
+            </div>
+
+            <div id="roomsAvailability" class="rooms-section" style="display: none;">
+                <h3>🏨 Доступные номера</h3>
+                <div id="roomsList" class="rooms-grid"></div>
+            </div>
+
+            <div class="reviews-section form-card">
+                <h3>💬 Отзывы</h3>
+                <div id="reviewsList"></div>
+                <button onclick="showReviewForm()" class="btn" style="margin-top: 15px;">Оставить отзыв</button>
+            </div>
+        </div>
+        <a href="/" class="btn secondary">← На главную</a>
+    </main>
+    <script src="/static/hotel_details.js"></script>
+</body>
+</html>

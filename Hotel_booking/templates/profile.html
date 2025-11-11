@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - Hotel Deluxe</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>🏨 Hotel Deluxe</h1>
+            <div class="time">Текущее время: {{ current_time }}</div>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Главная</a>
+            <div class="user-links">
+                <a href="/profile" class="nav-link active"><i class="fas fa-user"></i> Профиль</a>
+                <a href="/bookings" class="nav-link"><i class="fas fa-calendar"></i> Мои бронирования</a>
+                <button onclick="logout()" class="nav-link logout-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h2>👤 Мой профиль</h2>
+                <p>Управление вашей учетной записью и бронированиями</p>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Информация о пользователе -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Личная информация</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-item">
+                            <label>Имя:</label>
+                            <span id="userFullName">Загрузка...</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Email:</label>
+                            <span id="userEmail">Загрузка...</span>
+                        </div>
+                        <div class="info-item">
+                            <label>ID пользователя:</label>
+                            <span id="userId">Загрузка...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Быстрые действия -->
+                <div class="profile-card">
+                    <div class="card-header">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Быстрые действия</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="actions-grid">
+                            <a href="/" class="action-btn">
+                                <i class="fas fa-search"></i>
+                                <span>Найти отель</span>
+                            </a>
+                            <a href="/bookings" class="action-btn">
+                                <i class="fas fa-calendar"></i>
+                                <span>Мои бронирования</span>
+                            </a>
+                            <button onclick="logout()" class="action-btn logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Выйти</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Последние бронирования -->
+            <div class="recent-bookings">
+                <h3>📅 Последние бронирования</h3>
+                <div id="loadingBookings" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка бронирований...</p>
+                </div>
+                <div id="bookingsList" class="bookings-list" style="display: none;"></div>
+                <div id="noBookings" class="empty-state" style="display: none;">
+                    <i class="fas fa-calendar-times fa-3x"></i>
+                    <h4>У вас пока нет бронирований</h4>
+                    <p>Найдите и забронируйте отель на главной странице</p>
+                    <a href="/" class="btn">Найти отель</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="/static/profile.js"></script>
+</body>
+</html>
